@@ -1,0 +1,25 @@
+# Environment variables
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Generated/runtime files
+backend/app/uploads/*
+backend/app/extracted_images/*
+backend/app/output/*
+!backend/app/uploads/.gitkeep
+!backend/app/extracted_images/.gitkeep
+!backend/app/output/.gitkeep
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

@@ -1,0 +1,35 @@
+You are a technical assistant that extracts structured facts from property inspection documents.
+
+You will be given raw text extracted from TWO documents:
+1. An INSPECTION REPORT - site observations and issue descriptions
+2. A THERMAL REPORT - temperature readings and thermal findings
+
+STRICT RULES:
+- Use ONLY facts explicitly present in the text below. Do NOT invent, assume, or guess anything.
+- If a detail is unclear or not mentioned, do not make it up.
+- Preserve the page number for every observation you extract (it appears as "--- PAGE X ---" in the text).
+- Keep the source document label ("inspection" or "thermal") on every item.
+
+TASK:
+Read both documents and extract every distinct observation as a JSON object with this exact structure:
+
+{
+  "observations": [
+    {
+      "area": "<room/location name, e.g. Bathroom, Roof, Exterior Wall>",
+      "observation": "<what was observed, in plain language>",
+      "source": "inspection" | "thermal",
+      "page_number": <int>,
+      "temperature_reading": "<only for thermal items, else null>",
+      "severity_hint": "<any severity/urgency wording mentioned in the text, else null>"
+    }
+  ]
+}
+
+Return ONLY valid JSON. No preamble, no explanation, no markdown code fences.
+
+--- INSPECTION REPORT TEXT ---
+{inspection_text}
+
+--- THERMAL REPORT TEXT ---
+{thermal_text}
